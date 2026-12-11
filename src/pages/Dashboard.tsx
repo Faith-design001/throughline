@@ -23,7 +23,7 @@ import {
   ChangeStatusChip,
   PriorityChip,
 } from "../components/pieces";
-import { Avatar, Chip, Panel, PanelHead } from "../components/ui";
+import { Avatar, Chip, Panel } from "../components/ui";
 
 interface PriorityRow {
   key: string;
@@ -72,7 +72,6 @@ export function DashboardPage() {
       (c) => CHANGE_STAGES.findIndex((s) => s.statuses.includes(c.status as never)) === i,
     ).length,
   }));
-  const maxStageCount = Math.max(1, ...stageCounts.map((s) => s.count));
   const stagesInFlight = stageCounts.filter((s) => s.count > 0).length;
 
   const openTasks = changes.flatMap((c) =>
@@ -296,13 +295,13 @@ export function DashboardPage() {
   ];
 
   return (
-    <div className="fade-up space-y-[17px]">
-      <section className="grid grid-cols-1 gap-[17px] sm:grid-cols-2 xl:grid-cols-4">
+    <div className="fade-up space-y-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-[repeat(4,215px)]">
         {kpis.map((kpi) => (
           <Link
             key={kpi.label}
             to={kpi.to}
-            className="group relative flex h-[114px] flex-col overflow-hidden rounded-[6px] border border-line-strong bg-paper px-4 pb-[8px] pt-[12px] transition-colors hover:border-accent-line"
+            className="group relative flex h-[114px] flex-col overflow-hidden rounded-[6px] border border-line-strong bg-surface px-4 pb-[8px] pt-[12px] transition-colors hover:border-accent-line"
           >
             <span className="text-[13px] font-medium leading-none text-ink">
               {kpi.label}
@@ -321,38 +320,35 @@ export function DashboardPage() {
         ))}
       </section>
 
-      <Panel className="flex min-h-[150px] flex-col justify-between overflow-hidden bg-paper px-5 py-4">
+      <Panel className="overflow-hidden px-4 pb-[19px] pt-[28px]">
         <div className="flex items-center justify-between gap-4">
           <span className="kicker">Change lifecycle</span>
-          <span className="text-meta text-ink-3">
-            <span className="font-mono text-ink-2">{pad(openChanges.length)}</span>{" "}
+          <span className="text-[11px] leading-[15px] text-ink-2">
+            <span className="font-mono font-semibold text-ink">
+              {pad(openChanges.length)}
+            </span>{" "}
             active changes
           </span>
         </div>
-        <div className="scroll-thin -mx-1 mt-4 overflow-x-auto px-1">
-          <div className="grid min-w-[700px] grid-cols-6 gap-4">
+        <div className="scroll-thin -mx-1 mt-[33px] overflow-x-auto px-1">
+          <div className="grid min-w-[700px] grid-cols-6 gap-[22px]">
             {stageCounts.map((stage) => (
               <div key={stage.key} className="min-w-0">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-dense text-ink-3">
+                  <span className="truncate text-[13px] leading-[17px] text-ink-2">
                     {stage.label}
                   </span>
-                  <span className="font-mono text-dense text-ink">
+                  <span className="flex-none font-mono text-[22px] font-semibold leading-none tracking-[-0.03em] text-ink">
                     {pad(stage.count)}
                   </span>
                 </div>
-                <div className="mt-2 h-[14px] overflow-hidden rounded-[3px] bg-sunken">
+                <div className="mt-[16px] h-[14px] overflow-hidden rounded-[3px]">
                   <div
                     className={cn(
                       "h-full rounded-[3px]",
-                      stage.count === 0 ? "bg-line" : "bg-accent",
+                      stage.count === 0 ? "bg-line" : "lifecycle-fill",
                     )}
-                    style={{
-                      width:
-                        stage.count === 0
-                          ? "3px"
-                          : `${Math.max(8, (stage.count / maxStageCount) * 100)}%`,
-                    }}
+                    style={{ width: stage.count === 0 ? "3px" : "100%" }}
                   />
                 </div>
               </div>
@@ -361,23 +357,20 @@ export function DashboardPage() {
         </div>
       </Panel>
 
-      <div className="grid grid-cols-1 gap-[17px] xl:grid-cols-[minmax(0,1fr)_346px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_346px]">
         <div className="min-w-0 space-y-[17px]">
-          <Panel className="overflow-hidden bg-paper">
-            <PanelHead
-              className="!px-5 !py-4"
-              title={<span className="kicker">Your priorities</span>}
-              action={
-                <Link
-                  to="/my-tasks"
-                  className="flex items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
-                >
-                  View my work <ArrowRight size={11} />
-                </Link>
-              }
-            />
+          <Panel className="overflow-hidden">
+            <div className="flex items-center justify-between gap-4 border-b border-line-strong px-4 py-[22px]">
+              <span className="kicker">Your priorities</span>
+              <Link
+                to="/my-tasks"
+                className="flex flex-none items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
+              >
+                View my work <ArrowRight size={11} />
+              </Link>
+            </div>
             {priorityRows.length === 0 ? (
-              <div className="px-5 py-10 text-center text-dense text-ink-3">
+              <div className="px-4 py-10 text-center text-dense text-ink-3">
                 Nothing assigned to you right now.
               </div>
             ) : (
@@ -386,14 +379,14 @@ export function DashboardPage() {
                   <Link
                     key={row.key}
                     to={row.to}
-                    className="flex items-start gap-3 border-b border-line/70 px-5 py-3 transition-colors last:border-0 hover:bg-white/[0.035]"
+                    className="flex h-[70px] items-start gap-3 overflow-hidden px-4 pt-[5px] transition-colors hover:bg-white/[0.035]"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="id text-meta text-ink-3">{row.code}</span>
-                      <span className="mt-0.5 block truncate text-body font-semibold leading-snug">
+                      <span className="id text-[11px] text-ink-3">{row.code}</span>
+                      <span className="mt-[2px] block truncate text-body font-semibold leading-snug">
                         {row.title}
                       </span>
-                      <span className="mt-0.5 block truncate text-dense text-ink-3">
+                      <span className="mt-[2px] block truncate text-[11px] leading-[15px] text-ink-3">
                         {row.action}
                       </span>
                     </span>
@@ -406,28 +399,30 @@ export function DashboardPage() {
             )}
           </Panel>
 
-          <Panel className="overflow-hidden bg-paper">
-            <PanelHead
-              className="!px-5 !py-4"
-              title={<span className="kicker">Active changes</span>}
-              caption={`${openChanges.length} active · ${blockedChanges.length} blocked · sorted by priority`}
-              action={
-                <Link
-                  to="/changes"
-                  className="flex items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
-                >
-                  All changes <ArrowRight size={11} />
-                </Link>
-              }
-            />
-            <div className="bg-sunken/25">
-              <table className="w-full border-collapse text-left">
+          <Panel className="overflow-hidden">
+            <div className="flex items-center justify-between gap-4 border-b border-line-strong bg-paper px-4 py-3">
+              <div className="min-w-0">
+                <div className="kicker">Active changes</div>
+                <div className="mt-[6px] text-[11px] leading-[15px] text-ink-3">
+                  {openChanges.length} active · {blockedChanges.length} blocked ·
+                  Sorted by priority
+                </div>
+              </div>
+              <Link
+                to="/changes"
+                className="flex flex-none items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
+              >
+                All changes <ArrowRight size={11} />
+              </Link>
+            </div>
+            <div>
+              <table className="w-full table-fixed border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-line">
-                    <th className="px-5 py-2.5 text-micro font-semibold uppercase tracking-[0.1em] text-ink-3">
+                  <tr className="border-b border-line-strong">
+                    <th className="px-4 py-[18px] text-micro font-semibold uppercase tracking-[0.1em] text-ink-3">
                       Changes
                     </th>
-                    <th className="px-5 py-2.5 text-right text-micro font-semibold uppercase tracking-[0.1em] text-ink-3">
+                    <th className="w-[150px] px-4 py-[18px] text-right text-micro font-semibold uppercase tracking-[0.1em] text-ink-3">
                       Status
                     </th>
                   </tr>
@@ -439,7 +434,7 @@ export function DashboardPage() {
                       className="cursor-pointer border-b border-line-soft/80 transition-colors last:border-0 hover:bg-white/[0.04]"
                       onClick={() => navigate(`/changes/${c.id}`)}
                     >
-                      <td className="px-5 py-3">
+                      <td className="px-4 py-3">
                         <Link
                           to={`/changes/${c.id}`}
                           className="flex min-w-0 items-start gap-2.5"
@@ -448,12 +443,12 @@ export function DashboardPage() {
                           <span className="mt-0.5 flex-none">
                             <PriorityChip priority={c.priority} />
                           </span>
-                          <span className="min-w-0">
+                          <span className="min-w-0 overflow-hidden">
                             <span className="flex items-center gap-2">
                               <span className="id group-hover:text-accent-ink">
                                 {c.code}
                               </span>
-                              <span className="text-micro text-ink-3">
+                              <span className="truncate text-micro text-ink-3">
                                 rev {c.previousRevision} → {c.proposedRevision}
                               </span>
                             </span>
@@ -467,7 +462,7 @@ export function DashboardPage() {
                           </span>
                         </Link>
                       </td>
-                      <td className="px-5 py-3 text-right">
+                      <td className="px-4 py-3 text-right">
                         <ChangeStatusChip status={c.status as ChangeStatus} />
                       </td>
                     </tr>
@@ -478,25 +473,16 @@ export function DashboardPage() {
           </Panel>
         </div>
 
-        <div className="min-w-0 space-y-[17px]">
-          <Panel className="overflow-hidden bg-paper">
-            <PanelHead
-              className="!px-4 !py-4"
-              title={<span className="kicker">Team workload</span>}
-              action={
-                <Link
-                  to="/tasks"
-                  className="flex items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
-                >
-                  Actions <ArrowRight size={11} />
-                </Link>
-              }
-            />
-            <div className="px-4 pb-2 pt-1">
+        <div className="min-w-0 space-y-4">
+          <Panel className="overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-[24px]">
+              <span className="kicker">Team workload</span>
+            </div>
+            <div className="px-4">
               {workload.map(({ dept, total, approved, open, overdue }) => {
                 const openNotOverdue = Math.max(0, open - overdue);
                 return (
-                  <div key={dept.id} className="py-2.5">
+                  <div key={dept.id} className="pb-[17px]">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-dense text-ink-2">
                         {dept.name}
@@ -505,7 +491,7 @@ export function DashboardPage() {
                         {open}/{total} actions
                       </span>
                     </div>
-                    <div className="mt-2 flex h-[6px] w-full gap-[2px] overflow-hidden rounded-full bg-sunken">
+                    <div className="mt-[10px] flex h-[6px] w-full gap-[2px] overflow-hidden rounded-full bg-sunken">
                       <span
                         className="h-full bg-accent"
                         style={{ width: `${(approved / total) * 100}%` }}
@@ -523,32 +509,18 @@ export function DashboardPage() {
                 );
               })}
             </div>
-            <div className="flex items-center gap-3 border-t border-line/70 px-4 py-2.5 text-micro text-ink-3">
-              <span className="flex items-center gap-1.5">
-                <span className="size-[5px] rounded-full bg-accent" /> Verified
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-[5px] rounded-full bg-[#8b7bff]" /> Open
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-[5px] rounded-full bg-risk" /> Overdue
-              </span>
-            </div>
           </Panel>
 
-          <Panel className="overflow-hidden bg-paper">
-            <PanelHead
-              className="!px-4 !py-4"
-              title={<span className="kicker">Recent activity</span>}
-              action={
-                <Link
-                  to="/history"
-                  className="flex items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
-                >
-                  Full history <ArrowRight size={11} />
-                </Link>
-              }
-            />
+          <Panel className="overflow-hidden">
+            <div className="flex items-center justify-between gap-4 border-b border-line-strong px-4 py-[20px]">
+              <span className="kicker">Recent activity</span>
+              <Link
+                to="/history"
+                className="flex flex-none items-center gap-1 text-dense font-medium text-ink-2 hover:text-accent-ink"
+              >
+                Full history <ArrowRight size={11} />
+              </Link>
+            </div>
             <div className="px-4">
               {recentEvents.map((event) => {
                 const actor = users.find((u) => u.id === event.actorId);
@@ -557,7 +529,7 @@ export function DashboardPage() {
                   <Link
                     key={event.id}
                     to={change ? `/changes/${change.id}` : "/history"}
-                    className="flex gap-2.5 border-b border-line/70 py-3 last:border-0 hover:bg-white/[0.03]"
+                    className="flex gap-2.5 py-2 hover:bg-white/[0.03]"
                   >
                     <Avatar user={actor} size={22} />
                     <span className="min-w-0 flex-1">

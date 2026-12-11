@@ -3,9 +3,9 @@
 @theme {
   /* ---------------------------------- surfaces --------------------------------- */
   --color-paper: #000000;
-  --color-surface: #0b0b10;
-  --color-raised: #121219;
-  --color-sunken: #1b1b24;
+  --color-surface: #1b1b24;
+  --color-raised: #26262f;
+  --color-sunken: #121219;
 
   /* ------------------------------------ ink ------------------------------------ */
   --color-ink: #f2efff;
@@ -178,13 +178,20 @@
     justify-content: space-between;
     gap: 16px;
     padding: 12px 14px;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+
+  .lifecycle-fill {
+    background-color: transparent;
+    background-image:
+      linear-gradient(90deg, var(--color-accent) 0 55%, transparent 55%),
+      repeating-linear-gradient(90deg, var(--color-accent) 0 4px, transparent 4px 7px);
   }
 
   .kicker {
-    font-size: var(--text-micro);
-    line-height: var(--text-micro--line-height);
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-ink-3);
     font-weight: 600;

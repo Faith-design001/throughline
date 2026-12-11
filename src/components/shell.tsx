@@ -122,14 +122,14 @@ export function AppShell() {
       )}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[243px] flex-col border-r border-line-soft bg-paper transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-[243px] flex-col border-r border-line-strong bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
           mobileOpen ? "translate-x-0 shadow-pop" : "-translate-x-full",
         )}
       >
-        <div className="flex h-16 items-center justify-between px-5">
-          <NavLink to="/" className="flex items-center gap-2">
-            <LogoMark />
-            <span className="text-[17px] font-semibold tracking-[-0.035em]">
+        <div className="flex h-[68px] items-center justify-between px-5 pt-3 lg:px-[29px]">
+          <NavLink to="/" className="flex items-center gap-5">
+            <LogoMark size={34} />
+            <span className="text-[20px] font-semibold tracking-[-0.035em]">
               Throughline
             </span>
           </NavLink>
@@ -142,7 +142,7 @@ export function AppShell() {
           </IconButton>
         </div>
 
-        <div className="mt-2 flex-1 overflow-y-auto px-4 pb-4">
+        <div className="mt-2 flex-1 overflow-y-auto px-4 pb-4 lg:px-[45px]">
           <div className="lg:hidden">
             <SectionLabel>Workspace</SectionLabel>
             {TOP_NAV.map((item) => (
@@ -156,7 +156,7 @@ export function AppShell() {
             ))}
           </div>
 
-          <div className="mt-5">
+          <div className="mt-3 lg:mb-[11px] lg:mt-[9px]">
             <SectionLabel>Personal</SectionLabel>
           </div>
           <NavItem
@@ -177,13 +177,13 @@ export function AppShell() {
             label="Change history"
           />
 
-          <div className="mt-5">
-            <SectionLabel>Workspace</SectionLabel>
+          <div className="mt-5 lg:mb-[5px] lg:mt-[45px]">
+            <SectionLabel>Administration</SectionLabel>
           </div>
           <NavItem
             to="/settings"
             icon={<Settings2 size={14} />}
-            label="Settings & policy"
+            label="Settings"
           />
         </div>
 
@@ -218,7 +218,8 @@ export function AppShell() {
           unread={myUnread}
         />
         <main className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-[1480px] px-4 py-[14px] md:px-5">
+          <div className="mx-auto w-full max-w-[1480px] px-4 pb-5 pt-5 md:px-5">
+            <PageBar />
             <Outlet />
           </div>
         </main>
@@ -255,7 +256,7 @@ function NavItem({
   return (
     <NavLink to={to} end={end} className="block">
       {({ isActive }) => (
-        <span className="nav-item !h-[34px] !text-[13px]" data-active={isActive} title={title}>
+        <span className="nav-item !h-[34px] !gap-3 !text-[13px]" data-active={isActive} title={title}>
           <span
             className={cn("flex-none", isActive ? "text-ink" : "text-ink-3")}
           >
@@ -277,6 +278,57 @@ function Topbar({
   onSearch: () => void;
   unread: number;
 }) {
+  return (
+    <header className="sticky top-0 z-30 flex-none border-b border-line-strong bg-surface">
+      <div className="flex h-[68px] items-center gap-1 px-4 pt-3 md:px-5">
+        <button
+          type="button"
+          className="icon-btn lg:hidden"
+          onClick={onMenu}
+          aria-label="Open navigation"
+        >
+          <Menu size={18} />
+        </button>
+        <NavLink to="/" className="mr-2 flex items-center gap-2 lg:hidden">
+          <LogoMark size={26} />
+          <span className="text-title font-semibold tracking-[-0.03em]">
+            Throughline
+          </span>
+        </NavLink>
+
+        <nav className="hidden h-full items-center gap-0.5 lg:flex">
+          {TOP_NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  "relative flex h-full items-center px-3 text-body font-medium text-ink-3 transition-colors hover:text-ink",
+                  isActive &&
+                    "font-semibold text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:rounded-t-[2px] after:bg-accent",
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-1.5">
+          <IconButton label="Search workspace" onClick={onSearch}>
+            <Search size={16} />
+          </IconButton>
+          <NotificationBell unread={unread} />
+          <span className="mx-1 hidden h-4 w-px bg-line-strong sm:block" />
+          <PersonaMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function PageBar() {
   const location = useLocation();
   const navigate = useNavigate();
   const crumbs = useMemo(() => {
@@ -303,78 +355,31 @@ function Topbar({
   }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-30 flex-none border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="flex h-16 items-center gap-1 px-4 md:px-5">
-        <button
-          type="button"
-          className="icon-btn lg:hidden"
-          onClick={onMenu}
-          aria-label="Open navigation"
-        >
-          <Menu size={18} />
-        </button>
-        <NavLink to="/" className="mr-2 flex items-center gap-2 lg:hidden">
-          <LogoMark size={26} />
-          <span className="text-title font-semibold tracking-[-0.03em]">
-            Throughline
-          </span>
-        </NavLink>
-
-        <nav className="hidden h-full items-center gap-0.5 lg:flex">
-          {TOP_NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                cn(
-                  "relative flex h-16 items-center px-3 text-body font-medium text-ink-3 transition-colors hover:text-ink",
-                  isActive &&
-                    "font-semibold text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:rounded-t-[2px] after:bg-accent",
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-1.5">
-          <IconButton label="Search workspace" onClick={onSearch}>
-            <Search size={16} />
-          </IconButton>
-          <NotificationBell unread={unread} />
-          <span className="mx-1 hidden h-4 w-px bg-line sm:block" />
-          <PersonaMenu />
-        </div>
-      </div>
-
-      <div className="flex h-[60px] items-center gap-3 border-t border-line-soft px-4 md:px-5">
-        <div className="hidden min-w-0 items-center gap-1.5 text-dense text-ink-3 sm:flex">
-          {crumbs.map((c, i) => (
-            <span key={`${c}-${i}`} className="flex items-center gap-1.5">
-              {i > 0 && <ChevronRight size={11} className="text-ink-4" />}
-              <span className={i === crumbs.length - 1 ? "text-ink" : ""}>
-                {c}
-              </span>
+    <div className="mb-[21px] flex h-[34px] items-center gap-3">
+      <div className="hidden min-w-0 items-center gap-1.5 text-dense text-ink-3 sm:flex">
+        {crumbs.map((c, i) => (
+          <span key={`${c}-${i}`} className="flex items-center gap-1.5">
+            {i > 0 && <ChevronRight size={11} className="text-ink-4" />}
+            <span className={i === crumbs.length - 1 ? "text-ink" : ""}>
+              {c}
             </span>
-          ))}
-        </div>
-        <div className="ml-auto flex flex-none items-center gap-2">
-          <PeriodMenu />
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => navigate("/changes/new")}
-            className="!h-[34px] !px-3"
-          >
-            <span className="hidden sm:inline">Create change request</span>
-            <span className="sm:hidden">New change</span>
-            <Plus size={14} />
-          </Button>
-        </div>
+          </span>
+        ))}
       </div>
-    </header>
+      <div className="ml-auto flex flex-none items-center gap-2">
+        <PeriodMenu />
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => navigate("/changes/new")}
+          className="!h-[34px] !px-3"
+        >
+          <span className="hidden sm:inline">Create change request</span>
+          <span className="sm:hidden">New change</span>
+          <Plus size={14} />
+        </Button>
+      </div>
+    </div>
   );
 }
 
