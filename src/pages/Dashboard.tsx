@@ -302,20 +302,20 @@ export function DashboardPage() {
           <Link
             key={kpi.label}
             to={kpi.to}
-            className="panel group flex min-h-[113px] flex-col bg-paper p-4 transition-colors hover:border-accent-line"
+            className="group relative flex h-[114px] flex-col overflow-hidden rounded-[6px] border border-line-strong bg-paper px-4 pb-[8px] pt-[12px] transition-colors hover:border-accent-line"
           >
-            <span className="text-micro font-semibold uppercase tracking-[0.1em] text-ink-3">
+            <span className="text-[13px] font-medium leading-none text-ink">
               {kpi.label}
             </span>
-            <span className="mt-1 text-meta text-ink-3">{kpi.caption}</span>
-            <span className="mt-auto flex items-end justify-between pt-3">
-              <span className="text-[28px] font-semibold leading-none tracking-[-0.04em] tabular-nums">
-                {pad(kpi.value)}
-              </span>
-              <ArrowRight
-                size={14}
-                className="mb-0.5 text-ink-4 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-accent-ink group-hover:opacity-100"
-              />
+            <span className="mt-[8px] text-[11px] leading-none text-ink-2">
+              {kpi.caption}
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-[55px] h-px bg-line-strong"
+            />
+            <span className="mt-auto text-[32px] font-semibold leading-none tracking-[-0.045em] tabular-nums">
+              {pad(kpi.value)}
             </span>
           </Link>
         ))}
